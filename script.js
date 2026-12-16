@@ -1,108 +1,97 @@
-/* 林岸 · 个人网站交互
-   只做三件小事：滚动入场、导航状态、占位链接处理 */
-
+/* 落落AI工作室 · 交互脚本 */
 (function () {
-  "use strict";
+  'use strict';
 
-  var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var doc = document;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
 
-  /* ---------- 1. 滚动入场 ---------- */
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-
-  function showForever(el) {
-    el.classList.add("is-visible");
-    // 动画结束后卸掉 .reveal，避免它的 transition 影响 hover 手感
-    var delay = parseFloat(el.style.getPropertyValue("--d")) || 0;
-    window.setTimeout(function () {
-      el.classList.remove("reveal", "is-visible");
-      el.style.removeProperty("--d");
-    }, 900 + delay);
-  }
-
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-    revealEls.forEach(showForever);
-  } else {
-    var revealObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            showForever(entry.target);
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
-    );
-    revealEls.forEach(function (el) {
-      revealObserver.observe(el);
-    });
-  }
-
-  /* ---------- 2. 顶部导航：滚动阴影 + 当前区块高亮 ---------- */
-  var header = document.querySelector(".site-header");
-
-  function updateHeader() {
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
-  }
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
-
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".site-nav a[data-nav]"));
-  var sections = navLinks
-    .map(function (link) {
-      return document.getElementById(link.getAttribute("data-nav"));
-    })
-    .filter(Boolean);
-
-  function setActive(id) {
-    navLinks.forEach(function (link) {
-      var active = link.getAttribute("data-nav") === id;
-      link.classList.toggle("is-active", active);
-      if (active) {
-        link.setAttribute("aria-current", "true");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-  }
-
-  if ("IntersectionObserver" in window && sections.length) {
-    var visible = new Map();
-    var sectionObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            visible.set(entry.target.id, entry.boundingClientRect.top);
-          } else {
-            visible.delete(entry.target.id);
-          }
-        });
-        // 取当前视口中靠上的那一个
-        var current = null;
-        sections.forEach(function (section) {
-          if (visible.has(section.id)) {
-            if (!current || visible.get(section.id) < visible.get(current)) {
-              current = section.id;
-            }
-          }
-        });
-        // 回到首屏（没有任何区块落在观察带里）时清空高亮
-        setActive(current);
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: 0 }
-    );
-    sections.forEach(function (section) {
-      sectionObserver.observe(section);
-    });
-  }
-
-  /* ---------- 3. 占位链接：不让 # 把页面弹回顶部 ---------- */
-  document.addEventListener("click", function (event) {
-    var link = event.target.closest ? event.target.closest('a[href="#"]') : null;
-    if (link) event.preventDefault();
-  });
-
-  /* ---------- 4. 页脚年份自动更新 ---------- */
-  var yearEl = document.getElementById("year");
+  /* ---------- 年份 ---------- */
+  var yearEl = doc.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- 顶部导航：滚动后加上毛玻璃底 ---------- */
+  var header = doc.querySelector('.site-header');
+  function onScroll() {
+    if (!header) return;
+    header.classList.toggle('scrolled', window.scrollY > 24);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- 移动端菜单 ---------- */
+  var toggle = doc.getElementById('navToggle');
+  var nav = doc.getElementById('siteNav');
+  function setNav(open) {
+    if (!toggle || !nav) return;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    nav.classList.toggle('open', open);
+  }
+  if (toggle && nav) {
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setNav(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setNav(false);
+    });
+    doc.addEventListener('click', function (e) {
+      if (!nav.classList.contains('open')) return;
+      if (!nav.contains(e.target) && e.target !== toggle) setNav(false);
+    });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setNav(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 760) setNav(false);
+    });
+  }
+
+  /* ---------- 滚动入场 ---------- */
+  var revealEls = Array.prototype.slice.call(doc.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- 鼠标暖光（仅桌面精细指针） ---------- */
+  var glow = doc.getElementById('cursorGlow');
+  if (glow && finePointer && !reduceMotion) {
+    window.addEventListener('pointermove', function (e) {
+      glow.style.setProperty('--mx', e.clientX + 'px');
+      glow.style.setProperty('--my', e.clientY + 'px');
+      glow.classList.add('on');
+    }, { passive: true });
+    doc.addEventListener('pointerleave', function () { glow.classList.remove('on'); });
+    window.addEventListener('blur', function () { glow.classList.remove('on'); });
+  }
+
+  /* ---------- 首屏作品卡片：轻微 3D 跟随 ---------- */
+  var card = doc.querySelector('.poster-card');
+  if (card && finePointer && !reduceMotion) {
+    var MAX = 6;
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty('--ry', (px * MAX * 2).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', (-py * MAX * 2).toFixed(2) + 'deg');
+      card.style.transitionDuration = '.12s';
+    });
+    card.addEventListener('pointerleave', function () {
+      card.style.setProperty('--ry', '0deg');
+      card.style.setProperty('--rx', '0deg');
+      card.style.transitionDuration = '';
+    });
+  }
 })();
