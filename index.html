@@ -4,16 +4,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>落落AI工作室 · LUOLUO AI STUDIO</title>
-  <meta name="description" content="落落AI工作室——一个人的创意实验室。用 AI 把奇思妙想做成能打开、能上手、能分享的网页、小游戏与视觉作品。现已上线 3D 跑酷小游戏《奶蛙逃亡》v1.6，电脑版在线玩，安卓版提供下载。">
+  <meta name="description" content="落落AI工作室——一个人的创意实验室。用 AI 把奇思妙想做成能打开、能上手、能分享的网页、小游戏与视觉作品。现已上线 3D 跑酷小游戏《奶蛙逃亡》v1.6，电脑和手机浏览器都能在线试玩，安卓版还提供 APK 下载。">
   <meta name="theme-color" content="#07070a">
+  <link rel="canonical" href="https://luoluo-lou.github.io/">
   <meta property="og:title" content="落落AI工作室 · LUOLUO AI STUDIO">
   <meta property="og:description" content="把想法，做成能玩的作品。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://luoluo-lou.github.io/">
+  <meta property="og:site_name" content="落落AI工作室">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://luoluo-lou.github.io/cover.jpg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="《奶蛙逃亡》v1.6 主视觉封面">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="落落AI工作室 · LUOLUO AI STUDIO">
+  <meta name="twitter:description" content="把想法，做成能玩的作品。">
+  <meta name="twitter:image" content="https://luoluo-lou.github.io/cover.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090c'/%3E%3Ccircle cx='28' cy='36' r='16' fill='%23ff8a4c'/%3E%3Ccircle cx='42' cy='22' r='11' fill='%23ffd28a'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      window.__revealFallback = window.setTimeout(function () { root.classList.remove('js'); }, 3000);
+    })();
+  </script>
+  <script defer src="site-config.js"></script>
   <script defer src="script.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://luoluo-lou.github.io/#website",
+        "url": "https://luoluo-lou.github.io/",
+        "name": "落落AI工作室",
+        "description": "一个人的创意实验室：用 AI 把想法做成网页、小游戏与视觉作品。",
+        "inLanguage": "zh-CN"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://luoluo-lou.github.io/#studio",
+        "name": "落落",
+        "url": "https://luoluo-lou.github.io/"
+      },
+      {
+        "@type": "VideoGame",
+        "name": "奶蛙逃亡",
+        "alternateName": "NAI WA ESCAPE",
+        "version": "1.6",
+        "genre": "3D 跑酷小游戏",
+        "gamePlatform": ["Web browser", "Android"],
+        "operatingSystem": "Web, Android",
+        "url": "https://luoluo-lou.github.io/game.html",
+        "image": "https://luoluo-lou.github.io/cover.jpg",
+        "downloadUrl": "https://luoluo-lou.github.io/naiwa-escape.apk",
+        "inLanguage": "zh-CN",
+        "author": { "@id": "https://luoluo-lou.github.io/#studio" },
+        "publisher": { "@id": "https://luoluo-lou.github.io/#studio" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -79,13 +134,14 @@
           </p>
           <div class="hero-actions reveal" style="--d:240ms">
             <a class="btn btn-primary" href="game.html" target="_blank" rel="noopener">
-              电脑版 · 在线试玩 <span aria-hidden="true">↗</span>
+              在线试玩 · 手机电脑都能玩 <span aria-hidden="true">↗</span>
             </a>
-            <a class="btn btn-ghost" href="naiwa-escape.apk" download="奶蛙逃亡-v1.6.apk">
+            <a class="btn btn-ghost" href="naiwa-escape.apk" download="奶蛙逃亡-v1.6.apk" data-apk-link>
               安卓版 · 下载 APK <span aria-hidden="true">↓</span>
             </a>
             <a class="btn btn-ghost" href="#works">浏览作品 <span aria-hidden="true">↓</span></a>
           </div>
+          <p class="device-hint reveal" data-device-hint style="--d:280ms">网页版免安装，手机和电脑都能玩；安卓手机还可下载 APK。</p>
           <ul class="hero-stats reveal" style="--d:320ms" aria-label="工作室概况">
             <li><strong>01</strong><span>已上线作品</span></li>
             <li><strong>2026</strong><span>工作室成立</span></li>
@@ -97,8 +153,8 @@
           <div class="poster-wrap">
             <span class="poster-ring" aria-hidden="true"></span>
             <a class="poster-card" href="game.html" target="_blank" rel="noopener" aria-label="打开《奶蛙逃亡》在线试玩">
-              <span class="poster-badge"><i aria-hidden="true"></i>NEW · v1.6 真 3D</span>
-              <img class="poster-img" src="cover.jpg" alt="《奶蛙逃亡》v1.6 主界面：海底列车舷窗外水母游过，标题为奶蛙逃亡 NAI WA ESCAPE" width="1440" height="900">
+              <span class="poster-badge"><i aria-hidden="true"></i>NEW · <span data-game-version>v1.6</span> 真 3D</span>
+              <img class="poster-img" src="hero-visual.jpg" alt="《奶蛙逃亡》主视觉：海底列车舷窗外水母与鱼群游过，下方露出奶蛙" width="1200" height="960">
               <span class="poster-shade" aria-hidden="true"></span>
               <span class="poster-foot">
                 <span class="poster-title">
@@ -117,6 +173,7 @@
             <li>喷气背包</li>
             <li>护盾 &amp; 磁铁</li>
           </ul>
+          <a class="hero-shot-link" href="#works">查看实机画面 <span aria-hidden="true">↓</span></a>
         </div>
       </div>
 
@@ -148,18 +205,27 @@
 
         <div class="section-top">
           <h2 class="section-title reveal" id="works-title">先做一个好玩的，<br>再做一个更好的。</h2>
-          <p class="section-note reveal" style="--d:100ms">每个作品都从一个小念头开始。第一号作品《奶蛙逃亡》v1.6 已经上线：电脑上打开就能玩，安卓手机可以下载 APK 装到桌面。</p>
+          <p class="section-note reveal" style="--d:100ms">每个作品都从一个小念头开始。第一号作品《奶蛙逃亡》<span data-game-version>v1.6</span> 已经上线：电脑和手机浏览器打开就能玩，安卓手机也可以下载 APK 装到桌面。</p>
         </div>
 
         <article class="feature-card reveal">
           <div class="feature-media">
             <div class="feature-main">
-              <img src="shot-1.jpg" alt="《奶蛙逃亡》v1.6 实机画面：3D 奶蛙在铁道中央奔跑，前方有粉色横杆、纸箱与成串奶瓶" width="1440" height="900" loading="lazy">
-              <span class="media-tag">实机画面</span>
+              <button class="media-zoom media-main-zoom" type="button" data-full="shot-1.jpg" data-caption="实机画面：3D 奶蛙在铁道中央奔跑，前方有粉色横杆、纸箱与成串奶瓶" aria-label="放大查看《奶蛙逃亡》实机画面">
+                <img src="shot-1.jpg" alt="《奶蛙逃亡》v1.6 实机画面：3D 奶蛙在铁道中央奔跑，前方有粉色横杆、纸箱与成串奶瓶" width="1440" height="900" loading="lazy">
+                <span class="media-tag">实机画面</span>
+                <span class="media-zoom-icon" aria-hidden="true">＋</span>
+              </button>
             </div>
             <div class="feature-thumbs">
-              <img src="shot-2.jpg" alt="《奶蛙逃亡》操作教学面板：手机滑动与电脑键盘操作说明，以及路上的道具介绍" width="1440" height="900" loading="lazy">
-              <img src="shot-3.jpg" alt="《奶蛙逃亡》设置面板：画质、帧率、分辨率、视距、音乐与震动选项" width="1440" height="900" loading="lazy">
+              <button class="media-zoom" type="button" data-full="shot-2.jpg" data-caption="操作教学：手机滑动与电脑键盘操作说明，以及路上的道具介绍" aria-label="放大查看操作教学画面">
+                <img src="shot-2.jpg" alt="《奶蛙逃亡》操作教学面板：手机滑动与电脑键盘操作说明，以及路上的道具介绍" width="1440" height="900" loading="lazy">
+                <span class="media-zoom-icon" aria-hidden="true">＋</span>
+              </button>
+              <button class="media-zoom" type="button" data-full="shot-3.jpg" data-caption="设置面板：画质、帧率、分辨率、视距、音乐与震动选项" aria-label="放大查看设置面板画面">
+                <img src="shot-3.jpg" alt="《奶蛙逃亡》设置面板：画质、帧率、分辨率、视距、音乐与震动选项" width="1440" height="900" loading="lazy">
+                <span class="media-zoom-icon" aria-hidden="true">＋</span>
+              </button>
             </div>
           </div>
 
@@ -168,7 +234,7 @@
               <span>NO.01</span><i></i><span>2026</span><i></i><span>HTML5 · THREE.JS 3D 跑酷</span>
             </div>
             <h3 class="feature-title">奶蛙逃亡</h3>
-            <p class="feature-sub">NAI WA ESCAPE · v1.6</p>
+            <p class="feature-sub">NAI WA ESCAPE · <span data-game-version>v1.6</span></p>
             <p class="feature-desc">
               海底列车舷窗外水母缓缓游过，橘黄色的奶蛙在铁轨上撒腿狂奔，身后的小海马“噜噜”紧追不舍。换道、跳跃、滑铲，一路捡奶瓶把噜噜甩远——跑得越远，速度越快，看看你最多能跑多少米。
             </p>
@@ -181,23 +247,23 @@
             </ul>
 
             <div class="tags">
-              <span>电脑在线玩</span><span>安卓 APK</span><span>键盘 / 触屏</span><span>本地最高分</span>
+              <span>手机 / 电脑在线玩</span><span>安卓 APK</span><span>键盘 / 触屏</span><span>本地最高分</span>
             </div>
 
             <div class="feature-cta">
               <a class="btn btn-primary" href="game.html" target="_blank" rel="noopener">
-                电脑版 · 立即在线玩 <span aria-hidden="true">↗</span>
+                立即在线试玩 <span aria-hidden="true">↗</span>
               </a>
-              <a class="btn btn-ghost" href="naiwa-escape.apk" download="奶蛙逃亡-v1.6.apk">
+              <a class="btn btn-ghost" href="naiwa-escape.apk" download="奶蛙逃亡-v1.6.apk" data-apk-link>
                 下载安卓版 APK <span aria-hidden="true">↓</span>
               </a>
-              <span class="cta-hint">网页版无需安装 · APK 约 0.5 MB · 建议横屏</span>
+              <span class="cta-hint" data-device-hint>网页免安装，手机和电脑都能玩 · 安卓 APK 约 0.5 MB</span>
             </div>
           </div>
         </article>
 
         <div class="update-strip reveal">
-          <span class="update-ver">v1.6<small>更新公告</small></span>
+          <span class="update-ver"><span data-game-version>v1.6</span><small>更新公告</small></span>
           <ul>
             <li>新增爱心道具：每 2000 分刷新一个，吃掉回复 1 点生命</li>
             <li>每 3000 分昼夜交替，夜晚有星空银河和亮起的路灯</li>
@@ -285,6 +351,12 @@
       </div>
     </section>
   </main>
+
+  <dialog class="media-dialog" id="mediaDialog" aria-labelledby="mediaCaption">
+    <button class="media-dialog-close" id="mediaDialogClose" type="button" aria-label="关闭放大图片">×</button>
+    <img id="mediaDialogImg" src="shot-1.jpg" alt="" width="1440" height="900">
+    <p class="media-dialog-caption" id="mediaCaption"></p>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container footer-inner">
